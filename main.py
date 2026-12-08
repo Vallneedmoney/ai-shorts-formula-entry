@@ -20,6 +20,8 @@ ENTRY = (
 
 
 def main():
+    # Sealed gate: entry.txt must be UTF-8 text of 1-280 characters.
+    assert 1 <= len(ENTRY) <= 280, f"entry is {len(ENTRY)} chars"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
